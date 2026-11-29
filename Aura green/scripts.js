@@ -1,0 +1,243 @@
+/* global trackEvent */
+
+/* 0. Make the menu bar a little smaller once you scroll down */
+const navBar = document.querySelector('.nav');
+
+if (navBar) {
+    const shrink = function () {
+        navBar.classList.toggle('scrolled', window.scrollY > 40);
+    };
+    window.addEventListener('scroll', shrink, { passive: true });
+    shrink();
+}
+
+/* 1. Fade out before moving to another page.
+      Skipped for visitors who prefer less motion, and for "open in a new tab" clicks. */
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pageLinks = document.querySelectorAll('a[href*=".html"]');
+
+pageLinks.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+        if (reduceMotion || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) {
+            return;
+        }
+        e.preventDefault();
+        document.body.classList.add('leaving');
+        setTimeout(function () {
+            window.location = link.href;
+        }, 130);
+    });
+});
+
+window.addEventListener('pageshow', function () {
+    document.body.classList.remove('leaving');
+});
+
+/* 2. Photo viewer (only runs on pages that have a gallery) */
+const lightbox = document.getElementById('lightbox');
+
+if (lightbox) {
+    const photoArea = lightbox.querySelector('.lightbox-body');
+    const closeButton = lightbox.querySelector('.lightbox-close');
+    let opener = null;
+
+    const openPhoto = function (button) {
+        const small = button.querySelector('img');
+        const big = document.createElement('img');
+        big.src = small.currentSrc || small.src;
+        big.alt = small.alt;
+        photoArea.replaceChildren(big);
+        opener = button;
+        lightbox.hidden = false;
+        document.body.classList.add('no-scroll');
+        closeButton.focus();
+    };
+
+    const closePhoto = function () {
+        if (lightbox.hidden) {
+            return;
+        }
+        lightbox.hidden = true;
+        photoArea.replaceChildren();
+        document.body.classList.remove('no-scroll');
+        if (opener) {
+            opener.focus();
+            opener = null;
+        }
+    };
+
+    document.querySelectorAll('.shot-button').forEach(function (button) {
+        button.addEventListener('click', function () { openPhoto(button); });
+    });
+    closeButton.addEventListener('click', closePhoto);
+    lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox || e.target === photoArea) {
+            closePhoto();
+        }
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            closePhoto();
+        } else if (e.key === 'Tab' && !lightbox.hidden) {
+            e.preventDefault();          /* the close button is the only thing to reach */
+            closeButton.focus();
+        }
+    });
+}
+
+/* 3. Booking form: opens WhatsApp with the booking message already written */
+const WHATSAPP_NUMBER = '233570604707';   /* the second WhatsApp number is 233256477120 */
+
+const FIELD_MESSAGES = new Map([
+    ['fullname', 'Enter your name, so we know who to reply to.'],
+    ['service', 'Choose the service you want to book.'],
+    ['date', 'Pick the day you want us to start (today or later).'],
+    ['phone', 'Enter 10 digits starting with 0, for example 0240000000.'],
+    ['email', 'Enter a valid email address, for example name@example.com.']
+]);
+
+const form = document.getElementById('quote-form');
+
+if (form) {
+    const msg = document.getElementById('form-msg');
+    const serviceSelect = document.getElementById('service');
+    const dateInput = document.getElementById('date');
+
+    /* Do not allow dates in the past */
+    const today = new Date();
+    dateInput.min = today.getFullYear() + '-' +
+        String(today.getMonth() + 1).padStart(2, '0') + '-' +
+        String(today.getDate()).padStart(2, '0');
+
+    /* Links like contact.html?service=Crop%20production pre-select the service */
+    const wantedService = new URLSearchParams(window.location.search).get('service');
+    if (wantedService) {
+        Array.from(serviceSelect.options).forEach(function (opt) {
+            if (opt.text.toLowerCase() === wantedService.toLowerCase()) {
+                serviceSelect.value = opt.value;
+            }
+        });
+    }
+
+    /* Show or clear the message under one field */
+    const checkField = function (id) {
+        const field = document.getElementById(id);
+        const note = document.getElementById(id + '-error');
+        const bad = !field.checkValidity();
+        field.classList.toggle('invalid', bad);
+        field.setAttribute('aria-invalid', bad ? 'true' : 'false');
+        note.hidden = !bad;
+        note.textContent = bad ? FIELD_MESSAGES.get(id) : '';
+        return bad;
+    };
+
+    FIELD_MESSAGES.forEach(function (message, id) {
+        document.getElementById(id).addEventListener('input', function () {
+            if (document.getElementById(id).classList.contains('invalid')) {
+                checkField(id);
+            }
+        });
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        let firstBad = null;
+
+        FIELD_MESSAGES.forEach(function (message, id) {
+            if (checkField(id) && !firstBad) {
+                firstBad = document.getElementById(id);
+            }
+        });
+
+        if (firstBad) {
+            msg.classList.add('error');
+            msg.textContent = 'A few details need fixing before we can open WhatsApp.';
+            firstBad.focus();
+            return;
+        }
+        msg.classList.remove('error');
+
+        /* Build the WhatsApp message: name, service, start date and their own words */
+        const data = new FormData(form);
+        const p = data.get('date').split('-');
+        const when = new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-GB', {
+            day: 'numeric', month: 'long', year: 'numeric'
+        });
+
+        let text = 'Hello Auragreen Innovations,\n\n';
+        text += 'My name is ' + data.get('fullname').trim() + '.\n';
+        text += 'I would like to book this service: ' + data.get('service') + '.\n';
+        text += 'Date I would like you to start: ' + when + '.\n';
+        if (data.get('notes').trim()) {
+            text += '\nDetails: ' + data.get('notes').trim() + '\n';
+        }
+        if (data.get('phone').trim()) {
+            text += '\nMy phone number: ' + data.get('phone').trim();
+        }
+        if (data.get('email').trim()) {
+            text += '\nMy email: ' + data.get('email').trim();
+        }
+
+        if (window.trackEvent) {
+            trackEvent('lead', { service: data.get('service') });
+        }
+
+        const link = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+
+        msg.textContent = 'Opening WhatsApp with your booking... ';
+        const again = document.createElement('a');
+        again.href = link;
+        again.textContent = 'Tap here if it does not open.';
+        msg.appendChild(again);
+
+        /* BACKEND: later, also send the form data to the server here. */
+
+        form.reset();
+
+        /* Go straight to WhatsApp (a short pause lets the tracking finish) */
+        setTimeout(function () {
+            window.location.href = link;
+        }, 400);
+    });
+}
+
+/* 4. Get the other pages ready in the background, so switching pages is instant */
+const prefetched = new Set();
+
+function prefetchPage(url) {
+    if (prefetched.has(url)) {
+        return;
+    }
+    prefetched.add(url);
+    const hint = document.createElement('link');
+    hint.rel = 'prefetch';
+    hint.href = url;
+    document.head.appendChild(hint);
+}
+
+document.querySelectorAll('a[href*=".html"]').forEach(function (link) {
+    link.addEventListener('mouseenter', function () { prefetchPage(link.href); });
+    link.addEventListener('touchstart', function () { prefetchPage(link.href); }, { passive: true });
+});
+
+window.addEventListener('load', function () {
+    const later = window.requestIdleCallback || function (fn) { setTimeout(fn, 1500); };
+    later(function () {
+        ['index.html', 'design-build.html', 'agriculture.html', 'contact.html'].forEach(function (page) {
+            if (!window.location.pathname.endsWith(page)) {
+                prefetchPage(page);
+            }
+        });
+    });
+});
+
+/* 5. Keep the site's files on the visitor's device (a "service worker"), so pages open
+      instantly and still open on a weak connection. It only runs on the live https site,
+      never on your computer while you are building, so you will not see old files by mistake. */
+if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+    window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {
+            /* not supported here: the site works normally without it */
+        });
+    });
+}
