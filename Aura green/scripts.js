@@ -11,27 +11,37 @@ if (navBar) {
     shrink();
 }
 
-/* 1. Fade out before moving to another page.
-      Skipped for visitors who prefer less motion, and for "open in a new tab" clicks. */
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const pageLinks = document.querySelectorAll('a[href*=".html"]');
+/* 1. Reveal portfolio content as it enters view. Keep navigation native so the
+      browser can load the next page immediately and preserve back/forward behavior. */
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealTargets = document.querySelectorAll(
+    '.cards > .card, .gallery > .shot, .steps > .step, .band-card, .area, .mission blockquote'
+);
 
-pageLinks.forEach(function (link) {
-    link.addEventListener('click', function (e) {
-        if (reduceMotion || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) {
-            return;
+if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+
+    revealTargets.forEach(function (element) {
+        if (element.closest('.cards, .gallery, .steps')) {
+            const siblings = Array.from(element.parentElement.children);
+            element.style.setProperty('--reveal-index', siblings.indexOf(element));
         }
-        e.preventDefault();
-        document.body.classList.add('leaving');
-        setTimeout(function () {
-            window.location = link.href;
-        }, 130);
-    });
-});
 
-window.addEventListener('pageshow', function () {
-    document.body.classList.remove('leaving');
-});
+        element.classList.add('scroll-reveal');
+        if (element.getBoundingClientRect().top < window.innerHeight * 0.9) {
+            element.classList.add('is-revealed');
+        } else {
+            revealObserver.observe(element);
+        }
+    });
+}
 
 /* 2. Photo viewer (only runs on pages that have a gallery) */
 const lightbox = document.getElementById('lightbox');

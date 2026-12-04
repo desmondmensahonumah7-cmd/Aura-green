@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Auragreen Innovations</title>
+    <meta name="description" content="Book a service from Auragreen Innovations: choose a service and a start date, and we continue on WhatsApp.">
+    <meta name="theme-color" content="#012B1D">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Auragreen Innovations">
+    <meta property="og:title" content="Contact | Auragreen Innovations">
+    <meta property="og:description" content="Book a service from Auragreen Innovations: choose a service and a start date, and we continue on WhatsApp.">
+    <meta name="twitter:card" content="summary">
+    <!-- When the site has its web address, also add these (replace YOUR-DOMAIN):
+         <link rel="canonical" href="https://YOUR-DOMAIN/contact.html">
+         <meta property="og:url" content="https://YOUR-DOMAIN/contact.html">
+         <meta property="og:image" content="https://YOUR-DOMAIN/images/logo.png"> -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&display=swap"></noscript>
+    <link rel="stylesheet" href="style.css?v=14">
+    <script src="theme.js?v=14"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="nav">
+        <div class="nav-brand">
+            <a class="logo" href="index.html" aria-label="Auragreen Innovations, home">
+                <picture>
+                    <source srcset="images/logo-horizontal.webp" type="image/webp">
+                    <img src="images/logo-horizontal.png" alt="Auragreen Innovations" width="400" height="149" fetchpriority="high" decoding="async">
+                </picture>
+            </a>
+        </div>
+        <nav aria-label="Main menu">
+            <a href="index.html">Home</a>
+            <a href="design-build.html">Design &amp; Build</a>
+            <a href="agriculture.html">Agriculture</a>
+            <a href="contact.html" class="active" aria-current="page">Contact</a>
+        </nav>
+    </header>
+
+
+    <main id="main" tabindex="-1">
+        <div class="hero small" style="--bg: url('images/project-17.jpg')">
+        <h1>Book a service</h1>
+        <p>Choose a service and the date you want us to start. You will be taken straight to WhatsApp.</p>
+    </div>
+
+        <section class="alt">
+            <form class="form-card" id="quote-form" novalidate>
+                <div class="field">
+                    <label for="fullname">Full Name</label>
+                    <input type="text" id="fullname" name="fullname" autocomplete="name" required aria-describedby="fullname-error">
+                    <span class="field-error" id="fullname-error" hidden></span>
+                </div>
+                <div class="field">
+                    <label for="service">Service</label>
+                    <select id="service" name="service" required aria-describedby="service-error">
+                        <option value="">Choose a service</option>
+                        <optgroup label="Design &amp; Build">
+                            <option>Interior design and furniture</option>
+                            <option>Glass and metal works</option>
+                            <option>Exterior design and landscaping</option>
+                            <option>3D design and visualisation</option>
+                            <option>Full project execution</option>
+                            <option>Smart home installation</option>
+                        </optgroup>
+                        <optgroup label="Agriculture">
+                            <option>Livestock management</option>
+                            <option>Animal feed supply</option>
+                            <option>Crop production</option>
+                            <option>Fertilizer and farm inputs</option>
+                            <option>Fumigation</option>
+                            <option>Pest and disease control</option>
+                            <option>Water control and irrigation</option>
+                        </optgroup>
+                        <optgroup label="Not sure yet?">
+                            <option>Consultation (talk to us about my project first)</option>
+                        </optgroup>
+                    </select>
+                    <span class="field-error" id="service-error" hidden></span>
+                </div>
+                <div class="field">
+                    <label for="date">Start date</label>
+                    <input type="date" id="date" name="date" required aria-describedby="date-hint date-error">
+                    <span class="form-hint" id="date-hint">Pick the day you want us to start.</span>
+                    <span class="field-error" id="date-error" hidden></span>
+                </div>
+                <div class="field">
+                    <label for="phone">Phone number (optional)</label>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"
+                           placeholder="e.g., 0240000000" pattern="0[0-9]{9}"
+                           title="Enter 10 digits starting with 0" aria-describedby="phone-error">
+                    <span class="field-error" id="phone-error" hidden></span>
+                </div>
+                <div class="field">
+                    <label for="email">Email (optional)</label>
+                    <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+                    <span class="field-error" id="email-error" hidden></span>
+                </div>
+                <div class="field">
+                    <label for="notes">Tell us about your project</label>
+                    <textarea id="notes" name="notes" rows="4"></textarea>
+                </div>
+                <button class="btn" type="submit">Book this service</button>
+                <p class="form-hint center">You will be taken straight to WhatsApp to send your booking.</p>
+                <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="info-card">
+                <p><strong>Phone:</strong><br>
+                    <a href="tel:+233570604707">057&nbsp;060&nbsp;4707</a><br>
+                    <a href="tel:+233256477120">025&nbsp;647&nbsp;7120</a><br>
+                    <a href="tel:+233541222006">054&nbsp;122&nbsp;2006</a></p>
+                <p><strong>WhatsApp:</strong><br>
+                    <a href="https://wa.me/233570604707">057&nbsp;060&nbsp;4707</a><br>
+                    <a href="https://wa.me/233256477120">025&nbsp;647&nbsp;7120</a></p>
+                <p><strong>Email:</strong><br><a href="mailto:auragreeninnovations7@gmail.com">auragreeninnovations7@gmail.com</a></p>
+                <p><strong>Instagram:</strong><br><a href="https://www.instagram.com/auragreeninnovations">@auragreeninnovations</a></p>
+                <p><strong>Location:</strong><br>SCC, near DVLA<br>Serving Accra, Ghana</p>
+                <p><strong>Open:</strong><br>24 hours</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a class="footer-logo" href="index.html" aria-label="Auragreen Innovations, home"><picture><source srcset="images/logo-horizontal.webp" type="image/webp"><img src="images/logo-horizontal.png" alt="Auragreen Innovations" width="400" height="149" loading="lazy" decoding="async"></picture></a>
+        <nav class="footer-links" aria-label="Footer">
+            <a href="index.html">Home</a>
+            <a href="design-build.html">Design &amp; Build</a>
+            <a href="agriculture.html">Agriculture</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <p class="footer-small">Real estate and agriculture in Accra, Ghana. Established 2023. Open 24 hours.</p>
+    </footer>
+
+    <script src="tracking.js?v=14"></script>
+    <script src="scripts.js?v=14"></script>
+</body>
+</html>
