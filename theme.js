@@ -1,4 +1,16 @@
 /* Fixed brand colours, opening animation and heading font. */
+
+/* Click-jacking guard: if another website shows this site inside its own frame,
+   hide it and try to break out. */
+if (window.top !== window.self) {
+    document.documentElement.style.display = 'none';
+    try {
+        window.top.location = window.self.location.href;
+    } catch (e) {
+        /* stays hidden */
+    }
+}
+
 try {
     if (sessionStorage.getItem('auragreen-seen')) {
         document.documentElement.classList.add('seen');

@@ -4,10 +4,29 @@
 const navBar = document.querySelector('.nav');
 
 if (navBar) {
+    let compact = false;
+    let waiting = false;
+
     const shrink = function () {
-        navBar.classList.toggle('scrolled', window.scrollY > 40);
+        waiting = false;
+        const y = window.scrollY;
+
+        /* Two switch points (shrink after 70px, grow back before 20px) stop the bar
+           flickering when the page rests near one point */
+        if (!compact && y > 70) {
+            compact = true;
+        } else if (compact && y < 20) {
+            compact = false;
+        }
+        navBar.classList.toggle('scrolled', compact);
     };
-    window.addEventListener('scroll', shrink, { passive: true });
+
+    window.addEventListener('scroll', function () {
+        if (!waiting) {
+            waiting = true;
+            window.requestAnimationFrame(shrink);
+        }
+    }, { passive: true });
     shrink();
 }
 
@@ -106,6 +125,18 @@ const FIELD_MESSAGES = new Map([
     ['email', 'Enter a valid email address, for example name@example.com.']
 ]);
 
+/* Clean anything a visitor types before it goes into the WhatsApp message:
+   remove hidden control characters, squeeze long runs of spaces and blank lines, and cap the length */
+const cleanText = function (value, max) {
+    return String(value || '')
+        .replace(/\r\n?/g, '\n')
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+        .replace(/[ \t]{3,}/g, '  ')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim()
+        .slice(0, max);
+};
+
 const form = document.getElementById('quote-form');
 
 if (form) {
@@ -174,18 +205,23 @@ if (form) {
             day: 'numeric', month: 'long', year: 'numeric'
         });
 
+        const fullname = cleanText(data.get('fullname'), 80);
+        const notes = cleanText(data.get('notes'), 1000);
+        const phone = cleanText(data.get('phone'), 10);
+        const email = cleanText(data.get('email'), 120);
+
         let text = 'Hello Auragreen Innovations,\n\n';
-        text += 'My name is ' + data.get('fullname').trim() + '.\n';
+        text += 'My name is ' + fullname + '.\n';
         text += 'I would like to book this service: ' + data.get('service') + '.\n';
         text += 'Date I would like you to start: ' + when + '.\n';
-        if (data.get('notes').trim()) {
-            text += '\nDetails: ' + data.get('notes').trim() + '\n';
+        if (notes) {
+            text += '\nDetails: ' + notes + '\n';
         }
-        if (data.get('phone').trim()) {
-            text += '\nMy phone number: ' + data.get('phone').trim();
+        if (phone) {
+            text += '\nMy phone number: ' + phone;
         }
-        if (data.get('email').trim()) {
-            text += '\nMy email: ' + data.get('email').trim();
+        if (email) {
+            text += '\nMy email: ' + email;
         }
 
         if (window.trackEvent) {

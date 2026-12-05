@@ -21,6 +21,15 @@
     --alt-bg: var(--parchment);
 }
 
+/* Smooth page-to-page change where the browser supports it: the old page stays until the new one is ready */
+@view-transition {
+    navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.18s;
+}
+
 /* ===== Base (your original rules) ===== */
 *{
     box-sizing: border-box;
@@ -611,12 +620,14 @@ h2{
 .scroll-reveal {
     opacity: 0;
     transform: translateY(16px);
-    transition: opacity 0.42s ease, transform 0.42s ease;
+    filter: blur(6px);
+    transition: opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease;
     transition-delay: calc(var(--reveal-index, 0) * 55ms);
 }
 .scroll-reveal.is-revealed {
     opacity: 1;
     transform: none;
+    filter: none;
 }
 
 /* ===== Agriculture: one photo band per service ===== */
@@ -993,6 +1004,9 @@ textarea.invalid {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
     * {
         animation: none !important;
         transition: none !important;

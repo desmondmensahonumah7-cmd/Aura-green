@@ -1,5 +1,0 @@
-# Tells search engines they may read the whole site.
-# When the site has its web address, add this line (replace YOUR-DOMAIN):
-# Sitemap: https://YOUR-DOMAIN/sitemap.xml
-User-agent: *
-Allow: /
