@@ -26,7 +26,7 @@ The missing PWA icon files were generated at 192 × 192 and 512 × 512 from the 
 ## Homepage “How it works” and Design & Build hero
 
 - **Tell us what you need:** Real-estate agent discussing floor plans with a client, by Alena Darmel. [Pexels photo page](https://www.pexels.com/photo/a-real-estate-agent-showing-a-client-floor-plans-7641870/).
-- **We plan it with you:** Architect reviewing a floor plan at a construction site, by Pavel Danilyuk. [Pexels photo page](https://www.pexels.com/photo/an-architect-looking-at-the-floor-plan-7937752/).
+- **We plan it with you:** Two architects reviewing a blueprint together, by Gustavo Fring. Downloaded locally as `images/how-it-works-planning.jpg`. [Pexels photo page](https://www.pexels.com/photo/architects-looking-at-blueprint-6285152/).
 - **We get to work:** Construction workers in hard hats pointing on site, by Mukhtar Shuaib Mukhtar. [Pexels photo page](https://www.pexels.com/photo/joyful-construction-workers-on-site-38706757/).
 - **Design & Build hero:** Construction workers on scaffolding in Accra, by Stephen Tettey Atsu. [Pexels photo page](https://www.pexels.com/photo/two-men-are-working-on-scaffolding-in-front-of-a-building-27978004/).
 

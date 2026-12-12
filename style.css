@@ -408,7 +408,8 @@ html.menu-open {
     display: block;
     width: min(360px, 70vw);
     height: auto;
-    filter: brightness(1.42) contrast(1.12); image-rendering: auto;
+    filter: brightness(1.08) contrast(1.06) saturate(1.04);
+    image-rendering: auto;
 }
 /* Home hero: two photos that blend into each other, and it fills the screen */
 .hero.home {
@@ -437,17 +438,15 @@ html.menu-open {
 }
 .hero.home::before {
     background-image:
-        linear-gradient(180deg, rgba(var(--tuxedo-black-rgb), 0.44), rgba(var(--tuxedo-black-rgb), 0.28) 40%, rgba(var(--tuxedo-black-rgb), 0.64)),
+        linear-gradient(180deg, rgba(var(--tuxedo-black-rgb), 0.22), rgba(var(--tuxedo-black-rgb), 0.16) 42%, rgba(var(--tuxedo-black-rgb), 0.4)),
         var(--ag-bg);
-    clip-path: polygon(0 0, 64% 0, 36% 100%, 0 100%);
 }
 .hero.home::after {
     background-image:
-        linear-gradient(180deg, rgba(var(--tuxedo-black-rgb), 0.46), rgba(var(--tuxedo-black-rgb), 0.28) 40%, rgba(var(--tuxedo-black-rgb), 0.66)),
+        linear-gradient(180deg, rgba(var(--tuxedo-black-rgb), 0.28), rgba(var(--tuxedo-black-rgb), 0.18) 42%, rgba(var(--tuxedo-black-rgb), 0.42)),
         var(--bg);
-    clip-path: polygon(58% 0, 100% 0, 100% 100%, 36% 100%);
-    -webkit-mask-image: linear-gradient(110deg, transparent 36%, #000 68%);
-    mask-image: linear-gradient(110deg, transparent 36%, #000 68%);
+    -webkit-mask-image: linear-gradient(112deg, transparent 29%, rgba(0, 0, 0, 0.14) 42%, #000 66%);
+    mask-image: linear-gradient(112deg, transparent 29%, rgba(0, 0, 0, 0.14) 42%, #000 66%);
 }
 .hero.home > * {
     position: relative;
@@ -458,21 +457,36 @@ html.menu-open {
     max-width: 440px;
 }
 
-.design-build-hero {
-    min-height: clamp(300px, 50vh, 480px);
-    justify-content: center;
-    background-image: linear-gradient(90deg, rgba(var(--tuxedo-black-rgb), 0.14), rgba(var(--tuxedo-black-rgb), 0.02)), var(--bg);
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: right center;
+.hero.small.design-build-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    height: clamp(460px, 72vh, 700px);
+    min-height: clamp(460px, 72vh, 700px);
+    overflow: hidden;
+    background-color: var(--main);
+    background-image: url('images/WhatsApp Image 2026-12-04 at 20.40.36.jpeg');
+    background-size: cover;
+    background-position: center 38%;
 }
-@media (max-width: 600px) {
-    .design-build-hero { min-height: 280px; background-position: center; }
-}
-
-/* Design & Build: the heading sits straight on the photo (no card behind it) */
+.design-build-photo { display: none; }
 .design-hero-card {
-    max-width: 600px;
+    position: relative;
+    z-index: 1;
+    width: min(40%, 500px);
+    max-width: 500px;
+}
+@media (max-width: 720px) {
+    .hero.small.design-build-hero {
+        height: 520px;
+        min-height: 520px;
+        padding-top: calc(var(--nav-h) + 32px);
+        background-image: url('images/WhatsApp Image 2026-12-04 at 20.40.36.jpeg');
+        background-position: center 36%;
+    }
+    .design-hero-card { width: min(78%, 500px); }
 }
 .design-service-image {
     display: block;
@@ -691,21 +705,18 @@ html.menu-open {
     padding-bottom: clamp(64px, 9vw, 84px);
     background-color: var(--main);
     background-image:
-        linear-gradient(90deg, rgba(var(--forest-green-rgb), 0.62) 0%, rgba(var(--forest-green-rgb), 0.38) 26%, rgba(var(--forest-green-rgb), 0.1) 48%, transparent 70%),
+        linear-gradient(108deg, rgba(var(--forest-green-rgb), 0.78) 0%, rgba(var(--forest-green-rgb), 0.68) 20%, rgba(var(--forest-green-rgb), 0.42) 37%, rgba(var(--forest-green-rgb), 0.12) 53%, transparent 68%),
         var(--bg);
     background-size: cover;
     background-position: var(--bg-position, center);
     color: var(--parchment);
     transform: translate3d(100%, 0, 0);
-    transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.8s ease, opacity 0.8s ease;
+    transition: transform 1.05s cubic-bezier(0.22, 0.61, 0.36, 1), filter 1.05s ease, opacity 1.05s ease;
     will-change: transform;
 }
 .slide-copy {
-    width: min(54%, 600px);
+    width: min(48%, 560px);
     padding: clamp(20px, 3vw, 34px) clamp(24px, 3vw, 36px) clamp(20px, 3vw, 34px) 0;
-    background: linear-gradient(90deg, rgba(var(--forest-green-rgb), 0.62) 0%, rgba(var(--forest-green-rgb), 0.38) 66%, transparent 100%);
-    -webkit-backdrop-filter: blur(7px);
-    backdrop-filter: blur(7px);
 }
 .slide .num {
     display: block;
@@ -980,7 +991,7 @@ html.menu-open {
     min-height: 440px;
     display: flex;
     align-items: center;
-    padding: 56px max(var(--edge-r), calc((100% - var(--content)) / 2)) 56px max(var(--edge-l), calc((100% - var(--content)) / 2));
+    padding: 56px clamp(20px, 6vw, 88px);
     background-color: var(--main);
     background-image:
         linear-gradient(rgba(var(--tuxedo-black-rgb), 0.18), rgba(var(--tuxedo-black-rgb), 0.18)),
@@ -1438,9 +1449,9 @@ textarea.invalid {
         right: max(12px, var(--safe-right));
         bottom: auto;
         z-index: 60;
-        width: min(80vw, 320px);
-        height: min(72vh, 520px);
-        height: min(72dvh, 520px);
+        width: min(76vw, 280px);
+        height: auto;
+        max-height: calc(100dvh - var(--nav-h) - 24px);
         flex-direction: column;
         align-items: stretch;
         justify-content: flex-start;
@@ -1479,15 +1490,12 @@ textarea.invalid {
 /* ===== Phones: compact green, big photographs, one thing at a time ===== */
 @media (max-width: 600px) {
     .slide {
-        background-image: linear-gradient(90deg, rgba(var(--forest-green-rgb), 0.52) 0%, rgba(var(--forest-green-rgb), 0.28) 34%, rgba(var(--forest-green-rgb), 0.02) 72%), var(--bg);
-        background-position: var(--bg-position, 70% center);
+        background-image: linear-gradient(108deg, rgba(var(--forest-green-rgb), 0.68) 0%, rgba(var(--forest-green-rgb), 0.56) 25%, rgba(var(--forest-green-rgb), 0.34) 42%, rgba(var(--forest-green-rgb), 0.1) 56%, transparent 72%), var(--bg);
+        background-position: var(--bg-position, 72% center);
     }
     .slide-copy {
-        width: min(76%, 420px);
-        padding: 16px 18px 16px 0;
-        background: linear-gradient(90deg, rgba(var(--forest-green-rgb), 0.54), rgba(var(--forest-green-rgb), 0.26) 74%, transparent);
-        -webkit-backdrop-filter: blur(2px);
-        backdrop-filter: blur(2px);
+        width: min(62%, 400px);
+        padding: 16px 14px 16px 0;
     }
     .hero {
         padding: calc(var(--nav-h) + 24px) var(--edge-r) 36px var(--edge-l);
