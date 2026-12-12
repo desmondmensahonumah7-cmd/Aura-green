@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Design &amp; Build | Auragreen Innovations</title>
     <meta name="description" content="Interior and exterior design, furniture, glass and metal works, landscaping, 3D designs and full project execution for homes and commercial properties in Accra.">
     <meta name="theme-color" content="#012B1D">
@@ -23,8 +23,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&display=swap"></noscript>
-    <link rel="stylesheet" href="style.css?v=15">
-    <script src="theme.js?v=15"></script>
+    <link rel="stylesheet" href="style.css?v=21">
+    <script src="theme.js?v=21"></script>
 </head>
 <body class="design-build-page">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -37,17 +37,19 @@
                 </picture>
             </a>
         </div>
-        <nav aria-label="Main menu">
+        <nav id="site-menu" aria-label="Main menu">
             <a href="index.html">Home</a>
             <a href="design-build.html" class="active" aria-current="page">Design &amp; Build</a>
             <a href="agriculture.html">Agriculture</a>
-            <a href="contact.html">Contact</a>
         </nav>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+            <span></span><span></span><span></span>
+        </button>
     </header>
 
 
     <main id="main" tabindex="-1">
-        <div class="hero small" style="--bg: url('images/project-07.jpg')">
+        <div class="hero small design-build-hero" style="--bg: url('images/project-08.jpg'), linear-gradient(135deg, var(--main), var(--main-light))">
             <div class="design-hero-card">
                 <h1>Design &amp; Build</h1>
                 <p>From the first idea to the finished project.</p>
@@ -56,12 +58,12 @@
 
         <section>
             <h2>What we do</h2>
-            <p class="section-intro">For homes and commercial properties, whether it is a single room or a complete building transformation.</p>
+            <p class="section-intro">We work on homes and commercial properties, from a single room to a complete building.</p>
             <div class="cards three">
                 <article class="card" data-track-service="Interior design and furniture">
                     <img class="design-service-image" src="images/project-04.jpg" width="719" height="960" alt="Kitchen with a layered LED ceiling" loading="lazy" decoding="async">
                     <h3>Interior Design &amp; Furniture</h3>
-                    <p>Interiors and furniture for homes, offices and commercial spaces.</p>
+                    <p>We design and furnish interiors for homes, offices and commercial spaces.</p>
                     <a class="btn btn-small" href="contact.html?service=Interior%20design%20and%20furniture">Book this service</a>
                 </article>
                 <article class="card" data-track-service="Glass and metal works">
@@ -73,7 +75,7 @@
                 <article class="card" data-track-service="Exterior design and landscaping">
                     <img class="design-service-image" src="images/project-01.jpg" width="720" height="1127" alt="Boundary wall with black metal fencing and landscaped garden" loading="lazy" decoding="async">
                     <h3>Exterior &amp; Landscaping</h3>
-                    <p>Exterior design, landscaping and outdoor spaces.</p>
+                    <p>Exterior design, landscaping and outdoor spaces for homes and commercial properties.</p>
                     <a class="btn btn-small" href="contact.html?service=Exterior%20design%20and%20landscaping">Book this service</a>
                 </article>
                 <article class="card" data-track-service="3D design and visualisation">
@@ -85,7 +87,7 @@
                 <article class="card" data-track-service="Full project execution">
                     <img class="design-service-image" src="images/project-07.jpg" width="1280" height="960" alt="Completed modern home with a glass balcony and covered terrace" loading="lazy" decoding="async">
                     <h3>Full Project Execution</h3>
-                    <p>We do not stop at the drawing: we carry the project through to the finished build.</p>
+                    <p>We carry the project from the drawing through to the finished build.</p>
                     <a class="btn btn-small" href="contact.html?service=Full%20project%20execution">Book this service</a>
                 </article>
                 <article class="card" data-track-service="Smart home installation">
@@ -111,10 +113,9 @@
             </div>
         </section>
 
-        <section class="cta" style="--bg: url('images/project-16.jpg')">
+        <section class="cta cta-left" style="--bg: url('images/project-16.jpg')">
             <h2>Let's design yours</h2>
-            <p>Choose a service and pick the date you want us to start.</p>
-            <a class="btn" href="contact.html">Book a service</a>
+            <p>Choose the service you need above and send us your booking.</p>
             <p class="reach"><a href="index.html">Back to home</a></p>
         </section>
     </main>
@@ -126,16 +127,11 @@
 
     <footer class="footer">
         <a class="footer-logo" href="index.html" aria-label="Auragreen Innovations, home"><picture><source srcset="images/logo-horizontal.webp" type="image/webp"><img src="images/logo-horizontal.png" alt="Auragreen Innovations" width="400" height="149" loading="lazy" decoding="async"></picture></a>
-        <nav class="footer-links" aria-label="Footer">
-            <a href="index.html">Home</a>
-            <a href="design-build.html">Design &amp; Build</a>
-            <a href="agriculture.html">Agriculture</a>
-            <a href="contact.html">Contact</a>
-        </nav>
+        <!-- When the new domain and professional email are ready, add them to this line. -->
         <p class="footer-small">Real estate and agriculture in Accra, Ghana. Established 2023. Open 24 hours.</p>
     </footer>
 
-    <script src="tracking.js?v=15"></script>
-    <script src="scripts.js?v=15"></script>
+    <script src="tracking.js?v=21"></script>
+    <script src="scripts.js?v=21"></script>
 </body>
-    </html>
+</html>

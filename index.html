@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Auragreen Innovations | Real Estate &amp; Agriculture in Accra, Ghana</title>
     <meta name="description" content="Auragreen Innovations: interior and exterior design, glass works, livestock and crop farming, and farm supplies in Accra, Ghana.">
     <meta name="theme-color" content="#012B1D">
@@ -23,8 +23,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&display=swap"></noscript>
-    <link rel="stylesheet" href="style.css?v=15">
-    <script src="theme.js?v=15"></script>
+    <link rel="stylesheet" href="style.css?v=21">
+    <script src="theme.js?v=21"></script>
     <script type="application/ld+json">
 {
       "@context": "https://schema.org",
@@ -61,14 +61,15 @@
                 </picture>
             </a>
         </div>
-        <nav aria-label="Main menu">
+        <nav id="site-menu" aria-label="Main menu">
             <a href="index.html" class="active" aria-current="page">Home</a>
             <a href="design-build.html">Design &amp; Build</a>
             <a href="agriculture.html">Agriculture</a>
-            <a href="contact.html">Contact</a>
         </nav>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+            <span></span><span></span><span></span>
+        </button>
     </header>
-
 
     <main id="main" tabindex="-1">
         <div class="hero home" style="--bg: url('images/project-16.jpg'); --ag-bg: url('images/homepage-agriculture-feed.jpeg')">
@@ -79,8 +80,8 @@
             </picture>
         </h1>
         <p class="tagline">Building A Green Africa.</p>
-        <p class="lead">Interior and exterior design, livestock and crop farming, and farm supplies in Accra, Ghana, all under one name.</p>
-        <div>
+        <p class="lead">Design and building for homes and commercial properties, plus livestock and crop farming, farm supplies and farm management. Based in Accra, Ghana.</p>
+        <div class="hero-actions">
             <a class="btn" href="design-build.html">Design &amp; Build</a>
             <a class="btn btn-outline" href="agriculture.html">Agriculture</a>
         </div>
@@ -91,9 +92,15 @@
                 <div class="about-text">
                     <p class="kicker">Who we are</p>
                     <h2>One company, two fields</h2>
-                    <p>Auragreen Innovations was established in 2023 with one aim: Building A Green Africa. We work in real estate and in agriculture from our base in Accra, Ghana.</p>
-                    <p>On the building side, we design and deliver interiors and exteriors for homes and commercial properties, from furniture, glass and metal works to landscaping and outdoor design. We offer 3D designs and visualisations, and we carry the work through to the finished project, whether it is a single room or a complete building.</p>
-                    <p>On the farm side, we raise and manage cows, goats, pigs and fowls, grow tomato, cassava and cocoa, supply organic fertilizer and farm inputs, and offer fumigation and pest and disease control. We can also manage your farm for you.</p>
+                    <p>Auragreen Innovations was established in 2023 with one aim: Building A Green Africa. We work in two fields from our base in Accra, Ghana.</p>
+                    <div class="about-field">
+                        <h3>Real estate, design and building</h3>
+                        <p>We design and deliver interiors and exteriors for homes and commercial properties: furniture, glass and metal works, landscaping and outdoor spaces. We also produce 3D designs and visualisations, and we carry each job through to the finished project, whether it is a single room or a complete building.</p>
+                    </div>
+                    <div class="about-field">
+                        <h3>Agriculture and related services</h3>
+                        <p>We raise and manage cows, goats, pigs and fowls, and grow tomato, cassava and cocoa. We supply animal feed, organic fertilizer and farm inputs, set up irrigation, offer fumigation and pest and disease control, and can manage your farm for you.</p>
+                    </div>
                     <p>The work is different, but the standard is the same: do the job properly, and be there when you need us. We are open 24 hours.</p>
                 </div>
                 <img class="about-photo" src="images/project-04.jpg" alt="Kitchen with a layered LED ceiling" width="719" height="960" loading="lazy" decoding="async">
@@ -105,7 +112,7 @@
             <blockquote>Building A Green Africa through real estate, agriculture and cutting-edge technology.</blockquote>
         </section>
 
-        <div class="areas">
+        <div class="areas" id="our-services">
             <a class="area" href="design-build.html" style="--bg: url('images/project-07.jpg')">
                 <h2>Design &amp; Build</h2>
                 <p>For homes and commercial properties.</p>
@@ -134,23 +141,33 @@
 
         <section class="alt">
             <h2>How it works</h2>
-            <div class="steps">
-                <div class="step">
-                    <span class="num">01</span>
-                    <h3>Tell us what you need</h3>
-                    <p>Choose a service, pick the date you want us to start, and we continue on WhatsApp.</p>
-                </div>
-                <div class="step">
-                    <span class="num">02</span>
-                    <h3>We plan it with you</h3>
-                    <p>We agree the details with you, answer your questions and confirm the price and the start date.</p>
-                </div>
-                <div class="step">
-                    <span class="num">03</span>
-                    <h3>We get to work</h3>
-                    <p>Our team takes it from there, on site or on the farm, until the job is done.</p>
+            <!-- PHOTO SLOTS: to use a different photo, change the image name inside each slide's style="--bg: ..." -->
+            <div class="slider" data-slider tabindex="0" role="region" aria-roledescription="carousel" aria-label="How it works">
+                <div class="slides">
+                    <article class="slide" style="--bg: url('https://images.pexels.com/photos/7641870/pexels-photo-7641870.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600'); --bg-position: 72% center" role="group" aria-roledescription="slide" aria-label="Step 1 of 3">
+                        <div class="slide-copy">
+                            <span class="num">01</span>
+                            <h3>Tell us what you need</h3>
+                            <p>Choose a service, pick the date you want us to start, and we continue on WhatsApp.</p>
+                        </div>
+                    </article>
+                    <article class="slide" style="--bg: url('https://images.pexels.com/photos/7937752/pexels-photo-7937752.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600'); --bg-position: 66% center" role="group" aria-roledescription="slide" aria-label="Step 2 of 3">
+                        <div class="slide-copy">
+                            <span class="num">02</span>
+                            <h3>We plan it with you</h3>
+                            <p>We agree the details with you, answer your questions and confirm the price and the start date.</p>
+                        </div>
+                    </article>
+                    <article class="slide" style="--bg: url('https://images.pexels.com/photos/38706757/pexels-photo-38706757.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600'); --bg-position: 68% center" role="group" aria-roledescription="slide" aria-label="Step 3 of 3">
+                        <div class="slide-copy">
+                            <span class="num">03</span>
+                            <h3>We get to work</h3>
+                            <p>Our team takes it from there, on site or on the farm, until the job is done.</p>
+                        </div>
+                    </article>
                 </div>
             </div>
+            <p class="slider-cta"><a class="btn" href="#our-services">Explore our services</a></p>
         </section>
 
         <section>
@@ -165,28 +182,18 @@
 
         <section class="cta" style="--bg: url('images/project-17.jpg')">
             <h2>Let's build and grow together</h2>
-            <p>Auragreen Innovations brings design, building and farming together under one name. Tell us what you have in mind and we will take it from there.</p>
+            <p>Tell us what you have in mind, whether it is a room to design or a farm to manage, and we will take it from there.</p>
             <a class="btn" href="contact.html">Contact us</a>
-            <p class="reach">
-                <a href="https://wa.me/233570604707">WhatsApp</a>
-                <a href="mailto:auragreeninnovations7@gmail.com">auragreeninnovations7@gmail.com</a>
-                <a href="https://www.instagram.com/auragreeninnovations">@auragreeninnovations</a>
-            </p>
         </section>
     </main>
 
     <footer class="footer">
         <a class="footer-logo" href="index.html" aria-label="Auragreen Innovations, home"><picture><source srcset="images/logo-horizontal.webp" type="image/webp"><img src="images/logo-horizontal.png" alt="Auragreen Innovations" width="400" height="149" loading="lazy" decoding="async"></picture></a>
-        <nav class="footer-links" aria-label="Footer">
-            <a href="index.html">Home</a>
-            <a href="design-build.html">Design &amp; Build</a>
-            <a href="agriculture.html">Agriculture</a>
-            <a href="contact.html">Contact</a>
-        </nav>
+        <!-- When the new domain and professional email are ready, add them to this line. -->
         <p class="footer-small">Real estate and agriculture in Accra, Ghana. Established 2023. Open 24 hours.</p>
     </footer>
 
-    <script src="tracking.js?v=15"></script>
-    <script src="scripts.js?v=15"></script>
+    <script src="tracking.js?v=21"></script>
+    <script src="scripts.js?v=21"></script>
 </body>
-</html>     
+</html>
